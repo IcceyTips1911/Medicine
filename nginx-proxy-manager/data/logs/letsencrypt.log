@@ -1,0 +1,294 @@
+2026-07-26 17:41:48,017:DEBUG:certbot._internal.main:certbot version: 5.6.0
+2026-07-26 17:41:48,017:DEBUG:certbot._internal.main:Location of certbot entry point: /opt/certbot/bin/certbot
+2026-07-26 17:41:48,017:DEBUG:certbot._internal.main:Arguments: ['-n', '--config', '/etc/letsencrypt.ini', '--work-dir', '/tmp/letsencrypt-lib', '--logs-dir', '/data/logs', '--cert-name', 'npm-2', '--agree-tos', '--authenticator', 'webroot', '-m', 'lanman100102@gmail.com', '--preferred-challenges', 'http', '--domains', 'konfliktion.tailaa6cc2.ts.net', '--key-type', 'rsa']
+2026-07-26 17:41:48,017:DEBUG:certbot._internal.main:Discovered plugins: PluginsRegistry(PluginEntryPoint#manual,PluginEntryPoint#null,PluginEntryPoint#standalone,PluginEntryPoint#webroot)
+2026-07-26 17:41:48,026:DEBUG:certbot._internal.log:Root logging level set at 30
+2026-07-26 17:41:48,033:DEBUG:certbot._internal.plugins.selection:Requested authenticator webroot and installer None
+2026-07-26 17:41:48,033:DEBUG:certbot._internal.plugins.selection:Single candidate plugin: * webroot
+Description: Saves the necessary validation files to a .well-known/acme-challenge/ directory within the nominated webroot path. A separate HTTP server must be running and serving files from the webroot path. HTTP challenge only (wildcards not supported).
+Interfaces: Authenticator, Plugin
+Entry point: EntryPoint(name='webroot', value='certbot._internal.plugins.webroot:Authenticator', group='certbot.plugins')
+Initialized: <certbot._internal.plugins.webroot.Authenticator object at 0x7ffedb93fcb0>
+Prep: True
+2026-07-26 17:41:48,033:DEBUG:certbot._internal.plugins.selection:Selected authenticator <certbot._internal.plugins.webroot.Authenticator object at 0x7ffedb93fcb0> and installer None
+2026-07-26 17:41:48,033:INFO:certbot._internal.plugins.selection:Plugins selected: Authenticator webroot, Installer None
+2026-07-26 17:41:48,254:DEBUG:certbot._internal.main:Picked account: <Account(RegistrationResource(body=Registration(key=None, contact=(), agreement=None, status=None, terms_of_service_agreed=None, only_return_existing=None, external_account_binding=None), uri='https://acme-v02.api.letsencrypt.org/acme/acct/3571270595', new_authzr_uri=None, terms_of_service=None), 4440d542fca04f7d74fb2386f8b8213c, Meta(creation_dt=datetime.datetime(2026, 7, 26, 17, 41, 34, tzinfo=datetime.timezone.utc), creation_host='37ecba1174e3', register_to_eff=None))>
+2026-07-26 17:41:48,254:DEBUG:acme.client:Sending GET request to https://acme-v02.api.letsencrypt.org/directory.
+2026-07-26 17:41:48,256:DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): acme-v02.api.letsencrypt.org:443
+2026-07-26 17:41:48,424:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "GET /directory HTTP/1.1" 200 961
+2026-07-26 17:41:48,424:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sun, 26 Jul 2026 17:41:48 GMT
+Content-Type: application/json
+Content-Length: 961
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "keyChange": "https://acme-v02.api.letsencrypt.org/acme/key-change",
+  "meta": {
+    "caaIdentities": [
+      "letsencrypt.org"
+    ],
+    "profiles": {
+      "classic": "https://letsencrypt.org/docs/profiles#classic",
+      "shortlived": "https://letsencrypt.org/docs/profiles#shortlived",
+      "tlsserver": "https://letsencrypt.org/docs/profiles#tlsserver"
+    },
+    "termsOfService": "https://letsencrypt.org/documents/LE-SA-v1.8-July-06-2026.pdf",
+    "website": "https://letsencrypt.org"
+  },
+  "n8o4_72fixA": "https://community.letsencrypt.org/t/adding-random-entries-to-the-directory/33417",
+  "newAccount": "https://acme-v02.api.letsencrypt.org/acme/new-acct",
+  "newNonce": "https://acme-v02.api.letsencrypt.org/acme/new-nonce",
+  "newOrder": "https://acme-v02.api.letsencrypt.org/acme/new-order",
+  "renewalInfo": "https://acme-v02.api.letsencrypt.org/acme/renewal-info",
+  "revokeCert": "https://acme-v02.api.letsencrypt.org/acme/revoke-cert"
+}
+2026-07-26 17:41:48,424:DEBUG:certbot._internal.display.obj:Notifying user: Requesting a certificate for konfliktion.tailaa6cc2.ts.net
+2026-07-26 17:41:48,842:DEBUG:acme.client:Requesting fresh nonce
+2026-07-26 17:41:48,842:DEBUG:acme.client:Sending HEAD request to https://acme-v02.api.letsencrypt.org/acme/new-nonce.
+2026-07-26 17:41:48,891:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "HEAD /acme/new-nonce HTTP/1.1" 200 0
+2026-07-26 17:41:48,891:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sun, 26 Jul 2026 17:41:48 GMT
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: -zoI5xr2968MCzuBk7nnsthKtm0LFMXkCZDYfVgSXOWSpEJOa4w
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+
+2026-07-26 17:41:48,891:DEBUG:acme.client:Storing nonce: -zoI5xr2968MCzuBk7nnsthKtm0LFMXkCZDYfVgSXOWSpEJOa4w
+2026-07-26 17:41:48,891:DEBUG:acme.client:JWS payload:
+b'{\n  "identifiers": [\n    {\n      "type": "dns",\n      "value": "konfliktion.tailaa6cc2.ts.net"\n    }\n  ]\n}'
+2026-07-26 17:41:48,896:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/new-order:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzU3MTI3MDU5NSIsICJub25jZSI6ICItem9JNXhyMjk2OE1DenVCazdubnN0aEt0bTBMRk1Ya0NaRFlmVmdTWE9XU3BFSk9hNHciLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL25ldy1vcmRlciJ9",
+  "signature": "b9EG-KHnJals8KAxw2gXLanGVcAADio1wgOw89-weEzgueglL1w1Krk7si_s51cAUMAkVaVh6e8oM1KRlk8xBmYbwiB-QBKt4QFSzz6ePEmIXsYedGSQjhu3hY9imyARwa7BUuOTlen0m6KvXgtXk1qqwtQEl0vAN8w2B27Ocb4t8lbBtGfZmNHHoZS-i2WaG-aq8p6jpZjm5vnACzamBAY1R0mYevlS6IqYLoa0I0mBO4kF1-5bQRvkKz5wjKx3y4fXwxg4GU9WtfYkGW46CJNXGnghPInzbdL0DAp4NzeV-nJ8-kAdZontCj7d0AzGzs5MA9HkwU_aVDio51GSAg",
+  "payload": "ewogICJpZGVudGlmaWVycyI6IFsKICAgIHsKICAgICAgInR5cGUiOiAiZG5zIiwKICAgICAgInZhbHVlIjogImtvbmZsaWt0aW9uLnRhaWxhYTZjYzIudHMubmV0IgogICAgfQogIF0KfQ"
+}
+2026-07-26 17:41:48,972:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/new-order HTTP/1.1" 201 363
+2026-07-26 17:41:48,972:DEBUG:acme.client:Received response:
+HTTP 201
+Server: nginx
+Date: Sun, 26 Jul 2026 17:41:48 GMT
+Content-Type: application/json
+Content-Length: 363
+Connection: keep-alive
+Boulder-Requester: 3571270595
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Location: https://acme-v02.api.letsencrypt.org/acme/order/3571270595/537016479175
+Replay-Nonce: -zoI5xr2NWmRc8-q28tIBE4SFA8vq6OgwljDh9lK_CV4uhoxtNI
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "status": "pending",
+  "expires": "2026-08-02T17:41:48Z",
+  "identifiers": [
+    {
+      "type": "dns",
+      "value": "konfliktion.tailaa6cc2.ts.net"
+    }
+  ],
+  "authorizations": [
+    "https://acme-v02.api.letsencrypt.org/acme/authz/3571270595/746924813065"
+  ],
+  "finalize": "https://acme-v02.api.letsencrypt.org/acme/finalize/3571270595/537016479175"
+}
+2026-07-26 17:41:48,972:DEBUG:acme.client:Storing nonce: -zoI5xr2NWmRc8-q28tIBE4SFA8vq6OgwljDh9lK_CV4uhoxtNI
+2026-07-26 17:41:48,972:DEBUG:acme.client:JWS payload:
+b''
+2026-07-26 17:41:48,976:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/authz/3571270595/746924813065:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzU3MTI3MDU5NSIsICJub25jZSI6ICItem9JNXhyMk5XbVJjOC1xMjh0SUJFNFNGQTh2cTZPZ3dsakRoOWxLX0NWNHVob3h0TkkiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2F1dGh6LzM1NzEyNzA1OTUvNzQ2OTI0ODEzMDY1In0",
+  "signature": "uGfQveHyAj75AyFekgarXn8I9KSuL3ElLgacrQaUWszdLhOY-tvf5cl6zmG-QcXPlgfDYBFRhppY2ECMIiKYQQRj2w3qaBnCCJ92bDVxtu7fP-bQO9yrpDEEQF8d66zHl2A1AqLllpBdhYqepIFLa-xQvsFosPeM5zWAoinXM82vvA0ezbBhcqnmUVJL331-jkhEsoYsFh7s27XxxKrF30aTQYwjFXlE9mmMN-Bqzs0aT_IylJ-ck4UwPHbV-6jQC80nxXtM8WTS2HJS8H-lFJY3IlLIQRbnwJQTNOu5cXbi8L5eGwaMdQ00vPWkNY8DjjjyysMd057PuJIp7dphAQ",
+  "payload": ""
+}
+2026-07-26 17:41:50,034:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/authz/3571270595/746924813065 HTTP/1.1" 200 837
+2026-07-26 17:41:50,034:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sun, 26 Jul 2026 17:41:50 GMT
+Content-Type: application/json
+Content-Length: 837
+Connection: keep-alive
+Boulder-Requester: 3571270595
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: QSsEHsAEwfY9_y6-hXjH825ybQYmk_aZNpoWcRqyA27XBsCoAZQ
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "identifier": {
+    "type": "dns",
+    "value": "konfliktion.tailaa6cc2.ts.net"
+  },
+  "status": "pending",
+  "expires": "2026-08-02T17:41:48Z",
+  "challenges": [
+    {
+      "type": "http-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3571270595/746924813065/wbmoUw",
+      "status": "pending",
+      "token": "kg-1rwPxoS2q8mcGl0vQDJxPehvfWRgoMkkJVZpc2mA"
+    },
+    {
+      "type": "dns-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3571270595/746924813065/WglEtg",
+      "status": "pending",
+      "token": "kg-1rwPxoS2q8mcGl0vQDJxPehvfWRgoMkkJVZpc2mA"
+    },
+    {
+      "type": "tls-alpn-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3571270595/746924813065/NiMw1w",
+      "status": "pending",
+      "token": "kg-1rwPxoS2q8mcGl0vQDJxPehvfWRgoMkkJVZpc2mA"
+    }
+  ]
+}
+2026-07-26 17:41:50,035:DEBUG:acme.client:Storing nonce: QSsEHsAEwfY9_y6-hXjH825ybQYmk_aZNpoWcRqyA27XBsCoAZQ
+2026-07-26 17:41:50,035:DEBUG:acme.challenges:tls-alpn-01 was not recognized, full message: {'type': 'tls-alpn-01', 'url': 'https://acme-v02.api.letsencrypt.org/acme/chall/3571270595/746924813065/NiMw1w', 'status': 'pending', 'token': 'kg-1rwPxoS2q8mcGl0vQDJxPehvfWRgoMkkJVZpc2mA'}
+2026-07-26 17:41:50,035:INFO:certbot._internal.auth_handler:Performing the following challenges:
+2026-07-26 17:41:50,035:INFO:certbot._internal.auth_handler:http-01 challenge for Identifier(typ=IdentifierType(dns), value='konfliktion.tailaa6cc2.ts.net')
+2026-07-26 17:41:50,035:INFO:certbot._internal.plugins.webroot:Using the webroot path /data/letsencrypt-acme-challenge for all unmatched identifiers.
+2026-07-26 17:41:50,035:DEBUG:certbot._internal.plugins.webroot:Creating root challenges validation dir at /data/letsencrypt-acme-challenge/.well-known/acme-challenge
+2026-07-26 17:41:50,036:DEBUG:certbot._internal.plugins.webroot:Attempting to save validation to /data/letsencrypt-acme-challenge/.well-known/acme-challenge/kg-1rwPxoS2q8mcGl0vQDJxPehvfWRgoMkkJVZpc2mA
+2026-07-26 17:41:50,036:DEBUG:acme.client:JWS payload:
+b'{}'
+2026-07-26 17:41:50,040:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/chall/3571270595/746924813065/wbmoUw:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzU3MTI3MDU5NSIsICJub25jZSI6ICJRU3NFSHNBRXdmWTlfeTYtaFhqSDgyNXliUVlta19hWk5wb1djUnF5QTI3WEJzQ29BWlEiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2NoYWxsLzM1NzEyNzA1OTUvNzQ2OTI0ODEzMDY1L3dibW9VdyJ9",
+  "signature": "LvzaTZh6RRSVT8mzEor3Y2Fon9JXMjeIID7AHpQ7oqwKgZbPvyc8-1MuvrkjWmLjBorGE5xHkHhcHXPX5lwVzbRL2ocawl7olaSyTbYKtC9Bhmc4HpDjMly76LZtmRMRdbC5XdLtdH61xpHQbZDnedr3rWQMinUf_z4vxMNSrxFgkX1dhjWWKeGr2O7Wwac-cDIXWkxj9FiFS7onw3Ne8vlTSlF9zIjMSNjWeTUS0LgDrmTmLczpzD52zZg9Uj6q2xy07z07OsZ22BB383Pvr-BqBYlWDylP9fYeay5idXtWBCoxEMlmeZsrMI5VBVdQ0sHj-eo3dFrtbFYHQQqWwg",
+  "payload": "e30"
+}
+2026-07-26 17:41:50,098:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/chall/3571270595/746924813065/wbmoUw HTTP/1.1" 200 195
+2026-07-26 17:41:50,098:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sun, 26 Jul 2026 17:41:50 GMT
+Content-Type: application/json
+Content-Length: 195
+Connection: keep-alive
+Boulder-Requester: 3571270595
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index", <https://acme-v02.api.letsencrypt.org/acme/authz/3571270595/746924813065>;rel="up"
+Location: https://acme-v02.api.letsencrypt.org/acme/chall/3571270595/746924813065/wbmoUw
+Replay-Nonce: -zoI5xr2f0vJ0fYYmNAx32E9FYLIxdKX-YHiTEPS-M4Cz2Hzf5U
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "type": "http-01",
+  "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3571270595/746924813065/wbmoUw",
+  "status": "pending",
+  "token": "kg-1rwPxoS2q8mcGl0vQDJxPehvfWRgoMkkJVZpc2mA"
+}
+2026-07-26 17:41:50,098:DEBUG:acme.client:Storing nonce: -zoI5xr2f0vJ0fYYmNAx32E9FYLIxdKX-YHiTEPS-M4Cz2Hzf5U
+2026-07-26 17:41:50,099:INFO:certbot._internal.auth_handler:Waiting for verification...
+2026-07-26 17:41:51,099:DEBUG:acme.client:JWS payload:
+b''
+2026-07-26 17:41:51,103:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/authz/3571270595/746924813065:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzU3MTI3MDU5NSIsICJub25jZSI6ICItem9JNXhyMmYwdkowZllZbU5BeDMyRTlGWUxJeGRLWC1ZSGlURVBTLU00Q3oySHpmNVUiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2F1dGh6LzM1NzEyNzA1OTUvNzQ2OTI0ODEzMDY1In0",
+  "signature": "AO3Ny9wjyiDB-sSZMxDjzbI2oNgNKz4_6QKit6a8pjkKoWC5ig0lvc-5w-6HwmFjH1Ly0A0_ouxQYMoAurOPpt0z74UeDHuB8itJIRMZItE9JZWFYmxSOSrFgQ5sHJRq5EB3o-ek1vAVsi-dimUICXHzkyb6Mz1X4X3ucb47rPumKTIZDK-Pue3JaSbCz5c78tIQ_WgjVWC_rQlLnjP5I0uL-Fp3sG94QiIvd_yMrmH8V_c_WHfXZFQUCHgBHaX9MpMG8jtGEGZ0RUcDysY_G_3tC2AEhfFy__i98un6YYjO-EIXMZwVdNOd5oxIKxVkdWK5BZEdfy5rkwITNo3EKw",
+  "payload": ""
+}
+2026-07-26 17:41:51,157:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/authz/3571270595/746924813065 HTTP/1.1" 200 676
+2026-07-26 17:41:51,157:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sun, 26 Jul 2026 17:41:51 GMT
+Content-Type: application/json
+Content-Length: 676
+Connection: keep-alive
+Boulder-Requester: 3571270595
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: -zoI5xr2AfpVuZSPadMXsg9h8BARLTfQgzvclN1tbkpoGeHzUMc
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "identifier": {
+    "type": "dns",
+    "value": "konfliktion.tailaa6cc2.ts.net"
+  },
+  "status": "invalid",
+  "expires": "2026-08-02T17:41:48Z",
+  "challenges": [
+    {
+      "type": "http-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3571270595/746924813065/wbmoUw",
+      "status": "invalid",
+      "validated": "2026-07-26T17:41:50Z",
+      "error": {
+        "type": "urn:ietf:params:acme:error:dns",
+        "detail": "no valid A records found for konfliktion.tailaa6cc2.ts.net; no valid AAAA records found for konfliktion.tailaa6cc2.ts.net",
+        "status": 400
+      },
+      "token": "kg-1rwPxoS2q8mcGl0vQDJxPehvfWRgoMkkJVZpc2mA"
+    }
+  ]
+}
+2026-07-26 17:41:51,157:DEBUG:acme.client:Storing nonce: -zoI5xr2AfpVuZSPadMXsg9h8BARLTfQgzvclN1tbkpoGeHzUMc
+2026-07-26 17:41:51,158:INFO:certbot._internal.auth_handler:Challenge failed for domain konfliktion.tailaa6cc2.ts.net
+2026-07-26 17:41:51,158:INFO:certbot._internal.auth_handler:http-01 challenge for Identifier(typ=IdentifierType(dns), value='konfliktion.tailaa6cc2.ts.net')
+2026-07-26 17:41:51,158:DEBUG:certbot._internal.display.obj:Notifying user: 
+Certbot failed to authenticate some domains (authenticator: webroot). The Certificate Authority reported these problems:
+  Identifier: konfliktion.tailaa6cc2.ts.net
+  Type:   dns
+  Detail: no valid A records found for konfliktion.tailaa6cc2.ts.net; no valid AAAA records found for konfliktion.tailaa6cc2.ts.net
+
+Hint: The Certificate Authority failed to download the temporary challenge files created by Certbot. Ensure that the listed identifiers serve their content from the provided --webroot-path/-w and that files created there can be downloaded from the internet.
+
+2026-07-26 17:41:51,159:DEBUG:certbot._internal.error_handler:Encountered exception:
+Traceback (most recent call last):
+  File "/opt/certbot/lib/python3.13/site-packages/certbot/_internal/auth_handler.py", line 104, in handle_authorizations
+    self._poll_authorizations(authzrs, max_retries, max_time_mins, best_effort)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/lib/python3.13/site-packages/certbot/_internal/auth_handler.py", line 208, in _poll_authorizations
+    raise errors.AuthorizationError('Some challenges have failed.')
+certbot.errors.AuthorizationError: Some challenges have failed.
+
+2026-07-26 17:41:51,159:DEBUG:certbot._internal.error_handler:Calling registered functions
+2026-07-26 17:41:51,159:INFO:certbot._internal.auth_handler:Cleaning up challenges
+2026-07-26 17:41:51,159:DEBUG:certbot._internal.plugins.webroot:Removing /data/letsencrypt-acme-challenge/.well-known/acme-challenge/kg-1rwPxoS2q8mcGl0vQDJxPehvfWRgoMkkJVZpc2mA
+2026-07-26 17:41:51,159:DEBUG:certbot._internal.plugins.webroot:All challenges cleaned up
+2026-07-26 17:41:51,159:DEBUG:certbot._internal.log:Exiting abnormally:
+Traceback (most recent call last):
+  File "/opt/certbot/bin/certbot", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/opt/certbot/lib/python3.13/site-packages/certbot/main.py", line 18, in main
+    return internal_main.main(cli_args)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/certbot/lib/python3.13/site-packages/certbot/_internal/main.py", line 1886, in main
+    return config.func(config, plugins)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/lib/python3.13/site-packages/certbot/_internal/main.py", line 1598, in certonly
+    lineage = _get_and_save_cert(le_client, config, sans, certname, lineage)
+  File "/opt/certbot/lib/python3.13/site-packages/certbot/_internal/main.py", line 143, in _get_and_save_cert
+    lineage = le_client.obtain_and_enroll_certificate(sans, certname)
+  File "/opt/certbot/lib/python3.13/site-packages/certbot/_internal/client.py", line 533, in obtain_and_enroll_certificate
+    cert, chain, key, _ = self.obtain_certificate(sans)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/certbot/lib/python3.13/site-packages/certbot/_internal/client.py", line 434, in obtain_certificate
+    orderr = self._get_order_and_authorizations(csr.data, self.config.allow_subset_of_names)
+  File "/opt/certbot/lib/python3.13/site-packages/certbot/_internal/client.py", line 512, in _get_order_and_authorizations
+    authzr = self.auth_handler.handle_authorizations(orderr, self.config, best_effort)
+  File "/opt/certbot/lib/python3.13/site-packages/certbot/_internal/auth_handler.py", line 104, in handle_authorizations
+    self._poll_authorizations(authzrs, max_retries, max_time_mins, best_effort)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/lib/python3.13/site-packages/certbot/_internal/auth_handler.py", line 208, in _poll_authorizations
+    raise errors.AuthorizationError('Some challenges have failed.')
+certbot.errors.AuthorizationError: Some challenges have failed.
+2026-07-26 17:41:51,161:ERROR:certbot._internal.log:Some challenges have failed.
