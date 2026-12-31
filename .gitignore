@@ -6,3 +6,4 @@ venv/
 .venv/
 
 nginx-proxy-manager/letsencrypt/accounts/
+filebrowser_disk.img

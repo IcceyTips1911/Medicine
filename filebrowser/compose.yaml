@@ -1,4 +1,4 @@
-services:
+ services:
   filebrowser:
     image: filebrowser/filebrowser:latest
     container_name: filebrowser
@@ -6,6 +6,6 @@ services:
     ports:
       - "8081:80"
     volumes:
-      - /srv/files:/srv
+      - /mnt/filebrowser_srv:/srv
       - ./database:/database
       - ./config:/config
