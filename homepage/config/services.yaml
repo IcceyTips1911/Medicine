@@ -1,0 +1,16 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/services/
+
+- My Dev Chamber:
+    - Portainer:
+        href: http://100.80.158.26:9000
+        icon: portainer.png
+    
+    - File Browser:
+        href: http://100.80.158.26:8081
+        icon: filebrowser.png
+    
+    - Johnson Home:
+        href: http://100.80.158.26:8083
+
